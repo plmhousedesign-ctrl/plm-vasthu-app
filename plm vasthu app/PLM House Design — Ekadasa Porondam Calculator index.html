@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14b8a6" />
+  <title>PLM HOUSE DESIGN — Ekadasa Porondam Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A3 landscape;
+      margin: 10mm;
+    }
+
+    /* Exact Dark Theme Tokens (Default) */
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #111923;
+      --surface-2: #16202c;
+      --surface-3: #1b2836;
+      --border: #1f2e3d;
+      --ink: #e6edf3;
+      --muted: #94a3b8;
+      --primary: #14b8a6;
+      --accent: #38bdf8;
+      --btn-calc: #19879b;
+      --btn-calc-hover: #2495a8;
+      --btn-pdf: #2a9d8f;
+      --btn-pdf-hover: #34a89a;
+      --good-bg: rgba(34, 197, 94, 0.16);
+      --good-fg: #4ade80;
+      --good-bd: rgba(74, 222, 128, 0.35);
+      --mid-bg: rgba(245, 158, 11, 0.16);
+      --mid-fg: #fbbf24;
+      --mid-bd: rgba(251, 191, 36, 0.35);
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --bad-fg: #f87171;
+      --bad-bd: rgba(248, 113, 113, 0.35);
+      --icon-area: #22d3ee;
+      --icon-house: #14b8a6;
+      --icon-scale: #2dd4bf;
+      --icon-star: #38bdf8;
+      --ring-track: #1f2e3d;
+      --ring-active: #ef4444;
+      --ring-good: #14b8a6;
+      --compass-line: #2f4358;
+      --compass-active: #ef4444;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Exact Light Theme Tokens */
+    [data-theme="light"] {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --border: #d5dde6;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --accent: #1e73a8;
+      --btn-calc: #1e73a8;
+      --btn-calc-hover: #2b7bb9;
+      --btn-pdf: #2a7f9e;
+      --btn-pdf-hover: #1f6f8b;
+      --good-bg: #dcfce7;
+      --good-fg: #15803d;
+      --good-bd: #86efac;
+      --mid-bg: #fef9c3;
+      --mid-fg: #a16207;
+      --mid-bd: #fde047;
+      --bad-bg: #fee2e2;
+      --bad-fg: #b91c1c;
+      --bad-bd: #fca5a5;
+      --icon-area: #c99738;
+      --icon-house: #a0522d;
+      --icon-scale: #4f8a5b;
+      --icon-star: #d4a017;
+      --ring-track: #e2e8f0;
+      --ring-active: #b91c1c;
+      --ring-good: #15803d;
+      --compass-line: #94a3b8;
+      --compass-active: #1e73a8;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .plm-logo {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .lang-toggle button.active {
+      background: var(--surface-3);
+      color: var(--ink);
+    }
+
+    .meta-stack {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      padding: 0 4px;
+    }
+
+    .meta-stack strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-calc {
+      background: var(--btn-calc);
+      border-color: var(--btn-calc);
+      color: #ffffff;
+    }
+
+    .btn-calc:hover {
+      background: var(--btn-calc-hover);
+      border-color: var(--btn-calc-hover);
+    }
+
+    .btn-pdf {
+      background: var(--btn-pdf);
+      border-color: var(--btn-pdf);
+      color: #ffffff;
+    }
+
+    .btn-pdf:hover {
+      background: var(--btn-pdf-hover);
+      border-color: var(--btn-pdf-hover);
+    }
+
+    .subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subbar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Input Control Strip */
+    .controls {
+      display: grid;
+      grid-template-columns: 1.4fr 1.15fr 0.9fr 0.9fr 1.45fr auto auto;
+      gap: 9px;
+      align-items: end;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .ftin-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* 5 KPI Cards Row */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 92px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 3px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .kpi-icon-wrap {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-good {
+      background: var(--good-bg);
+      color: var(--good-fg);
+      border-color: var(--good-bd);
+    }
+
+    .badge-mid {
+      background: var(--mid-bg);
+      color: var(--mid-fg);
+      border-color: var(--mid-bd);
+    }
+
+    .badge-bad {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+      border-color: var(--bad-bd);
+    }
+
+    .badge-skip {
+      background: var(--surface-3);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .card-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 2px 0 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.25px;
+    }
+
+    th,
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-3);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .kv-list {
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .kv-list strong {
+      color: var(--ink);
+    }
+
+    .vastu-layout {
+      display: grid;
+      grid-template-columns: 144px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .compass-box {
+      width: 144px;
+      height: 144px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .note-box strong {
+      color: var(--ink);
+    }
+
+    .footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Responsive Breakpoints (Tablet & Mobile) */
+    @media (max-width: 1180px) {
+      .controls {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 8px;
+      }
+      .app-shell {
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      .kpis {
+        grid-template-columns: 1fr 1fr;
+      }
+      .kpi-card {
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: auto;
+      }
+      .vastu-layout {
+        grid-template-columns: 1fr;
+      }
+      .meta-stack {
+        text-align: left;
+      }
+    }
+
+    /* Clean A3 Landscape Print / PDF Report Rules */
+    @media print {
+      :root,
+      [data-theme="dark"],
+      [data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --surface-3: #f1f5f9;
+        --border: #cbd5e1;
+        --ink: #0f172a;
+        --muted: #475569;
+        --primary: #0f766e;
+        --accent: #1e73a8;
+        --good-bg: #dcfce7;
+        --good-fg: #15803d;
+        --good-bd: #86efac;
+        --mid-bg: #fef9c3;
+        --mid-fg: #a16207;
+        --mid-bd: #fde047;
+        --bad-bg: #fee2e2;
+        --bad-fg: #b91c1c;
+        --bad-bd: #fca5a5;
+        --icon-area: #c99738;
+        --icon-house: #a0522d;
+        --icon-scale: #4f8a5b;
+        --icon-star: #d4a017;
+        --ring-track: #e2e8f0;
+        --shadow: none;
+      }
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      .app-shell {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .controls,
+      .no-print,
+      .formula-col,
+      .compass-box {
+        display: none !important;
+      }
+      .workspace {
+        grid-template-columns: 1.6fr 1fr;
+      }
+      .vastu-layout {
+        grid-template-columns: 1fr;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <!-- Exact PLM Stacked Architectural Logo (SVG) -->
+        <svg class="plm-logo" width="76" height="50" viewBox="0 0 110 72" aria-label="PLM House Design Logo">
+          <defs>
+            <linearGradient id="plmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#29a8b8" />
+              <stop offset="100%" stop-color="#178a9c" />
+            </linearGradient>
+          </defs>
+          <text x="55" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="44" letter-spacing="-1.5" fill="none" stroke="url(#plmGrad)" stroke-width="2.6">PLM</text>
+          <text x="55" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="44" letter-spacing="-1.5" fill="url(#plmGrad)" fill-opacity="0.22">PLM</text>
+          <text x="55" y="62" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10.2" letter-spacing="2.2" fill="#94a3b8">HOUSE DESIGN</text>
+        </svg>
+        <div>
+          <div class="brand-title">PLM HOUSE DESIGN</div>
+          <div class="brand-sub">ARCHITECTURAL &amp; VASTU PLANNING • EKADASA PORONDAM CALCULATOR</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-toggle no-print" role="group" aria-label="Language switch">
+          <button id="langSi" class="active" onclick="setLang('si')">සිංහල</button>
+          <button id="langEn" onclick="setLang('en')">EN</button>
+        </div>
+
+        <button class="btn no-print" id="themeBtn" onclick="toggleTheme()" title="Toggle Light / Dark Theme">
+          <span id="themeIcon"></span>
+          <span id="themeText">Light</span>
+        </button>
+
+        <div class="meta-stack">
+          <div><span data-i18n="dateLbl">දිනය</span>: <strong id="metaDate"></strong></div>
+          <div><span data-i18n="projLbl">ව්‍යාපෘතිය</span>: <strong id="metaProject"></strong></div>
+        </div>
+
+        <button class="btn btn-pdf no-print" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Print / Save A3 PDF Client Report</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="subbar">
+      <div class="subbar-title" data-i18n="dashTitle">WEB Dashboard — Layout</div>
+      <div class="no-print">වඩු රියන = 31" &nbsp;|&nbsp; ගෘහපිණ්ඩය = (sq.ft × 144) ÷ 961</div>
+    </div>
+
+    <!-- Input Control Strip -->
+    <section class="controls no-print" aria-label="Calculator Inputs">
+      <div class="field">
+        <label data-i18n="projField">ව්‍යාපෘතිය</label>
+        <input id="projectInput" type="text" value="නිවාස සැලසුම - ගල්ගමුව" oninput="calculate()" />
+      </div>
+
+      <div class="field">
+        <label data-i18n="modeField">ක්‍රමය</label>
+        <select id="modeSelect" onchange="toggleMode(); calculate();">
+          <option value="ft">දිග × පළල (අඩි)</option>
+          <option value="ftin">දිග × පළල (අඩි + අඟල්)</option>
+          <option value="area">වර්ගඵලය (sq.ft)</option>
+        </select>
+      </div>
+
+      <div class="field" id="lenBox">
+        <label data-i18n="lenField">දිග</label>
+        <div id="lenFtOnly">
+          <input id="lFt" type="number" min="0" step="0.01" value="40" oninput="calculate()" />
+        </div>
+        <div id="lenFtInWrap" class="ftin-pair" style="display: none;">
+          <input id="lFtIn" type="number" min="0" step="0.01" value="40" placeholder="අඩි" oninput="calculate()" />
+          <input id="lIn" type="number" min="0" max="11.9" step="0.1" value="0" placeholder="අඟල්" oninput="calculate()" />
+        </div>
+      </div>
+
+      <div class="field" id="widBox">
+        <label data-i18n="widField">පළල</label>
+        <div id="widFtOnly">
+          <input id="wFt" type="number" min="0" step="0.01" value="30" oninput="calculate()" />
+        </div>
+        <div id="widFtInWrap" class="ftin-pair" style="display: none;">
+          <input id="wFtIn" type="number" min="0" step="0.01" value="30" placeholder="අඩි" oninput="calculate()" />
+          <input id="wIn" type="number" min="0" max="11.9" step="0.1" value="0" placeholder="අඟල්" oninput="calculate()" />
+        </div>
+      </div>
+
+      <div class="field" id="areaBox" style="display: none;">
+        <label data-i18n="areaField">වර්ගඵලය (sq.ft)</label>
+        <input id="areaSqft" type="number" min="0" step="0.01" value="1200" oninput="calculate()" />
+      </div>
+
+      <div class="field">
+        <label data-i18n="nakField">ගෘහ හිමියාගේ උපන් නැකත</label>
+        <select id="ownerNak" onchange="calculate()">
+          <option value="skip">නොදනී / මඟ හරින්න (Skip)</option>
+        </select>
+      </div>
+
+      <button class="btn btn-calc" onclick="calculate()" data-i18n="calcBtn">ගණනය කරන්න / Calculate</button>
+      <button class="btn" onclick="resetForm()">Clear</button>
+    </section>
+
+    <!-- 5 KPI Cards Row -->
+    <section class="kpis" id="kpiRow" aria-label="Key Metrics"></section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <div class="card">
+        <h2 class="card-title" data-i18n="tblTitle">එකාදශ පොරොන්දම් ගැලපීම</h2>
+        <div class="card-sub">(Ekadasa Porondam Matching)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="colPor">පොරොන්දම</th>
+                <th class="formula-col" data-i18n="colForm">සූත්‍රය</th>
+                <th data-i18n="colRem">ශේෂය</th>
+                <th data-i18n="colName">නාමය / අගය</th>
+                <th data-i18n="colStat">තත්ත්වය</th>
+                <th data-i18n="colNote">සටහන</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="card" id="taraCard"></div>
+        <div class="card" id="vastuCard"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div><strong>PLM HOUSE DESIGN</strong> • Architectural &amp; Vastu Planning • වඩු රියන = 31"</div>
+      <div id="footerProject"></div>
+    </footer>
+  </div>
+
+  <script>
+    // Complete 27 Nakshatra lists (Sinhala & English)
+    const nakSi = [
+      "අස්විද", "බෙරණ", "කැති", "රෙහෙණ", "මුවසිරස", "අද", "පුනාවස", "පුෂ", "අස්ලිස",
+      "මා", "පුවපල්", "උතුරුපල්", "හත", "සිත", "සා", "විසා", "අනුර", "දෙට",
+      "මුල", "පුවසල", "උතුරුසල", "සුවණ", "දෙනට", "සියාවස", "පුවපුටුප", "උතුරුපුටුප", "රේවතී"
+    ];
+    const nakEn = [
+      "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha",
+      "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha",
+      "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+    ];
+
+    const rashiSi = ["මේෂ", "වෘෂභ", "මිථුන", "කටක", "සිංහ", "කන්‍යා", "තුලා", "වෘශ්චික", "ධනු", "මකර", "කුම්භ", "මීන"];
+    const rashiEn = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+
+    const taraSi = ["", "ජන්ම", "සම්පත්", "විපත්", "ක්ෂේම", "ප්‍රත්‍යක්", "සාධක", "වධ", "මෛත්‍රී", "පරම මෛත්‍රී"];
+    const taraEn = ["", "Janma", "Sampath", "Vipat", "Kshema", "Pratyak", "Sadhaka", "Vadha", "Maitri", "Parama Maitri"];
+
+    const taraGoodSet = new Set([2, 4, 6, 8, 9]);
+    const nakGoodSet = new Set([1, 3, 4, 5, 6, 8, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26, 27]);
+    const rashiGoodSet = new Set([2, 3, 5, 9, 11]);
+    const tithiBadSet = new Set([4, 9, 14, 19, 24, 29, 30]);
+
+    const yoniMap = {
+      1: { si: "ධ්වජ", en: "Dhwaja", st: "good", dir: "E", noteSi: "නැගෙනහිර මුහුණත / ජය", noteEn: "East Face / Victory" },
+      2: { si: "ධූම", en: "Dhuma", st: "bad", dir: "", noteSi: "ශෝක / බාධා", noteEn: "Grief / Obstacles" },
+      3: { si: "සිංහ", en: "Simha", st: "good", dir: "S", noteSi: "දකුණු මුහුණත / ජය", noteEn: "South Face / Victory" },
+      4: { si: "ශුනඛ", en: "Shunakha", st: "bad", dir: "", noteSi: "වෛර / සතුරු", noteEn: "Enmity / Rivals" },
+      5: { si: "වෘෂභ", en: "Vrishabha", st: "good", dir: "W", noteSi: "බටහිර මුහුණත / සමෘද්ධිය", noteEn: "West Face / Prosperity" },
+      6: { si: "කොටළු", en: "Khara", st: "bad", dir: "", noteSi: "දිවිමගේ බාධක", noteEn: "Life Obstacles" },
+      7: { si: "ගජ", en: "Gaja", st: "good", dir: "N", noteSi: "උතුරු මුහුණත / සෞභාග්‍යය", noteEn: "North Face / Wealth" },
+      8: { si: "කාක", en: "Kaka", st: "bad", dir: "", noteSi: "රෝග / පීඩා", noteEn: "Illness / Strain" }
+    };
+
+    const dinaMap = {
+      1: { si: "රවිදා", en: "Sunday", st: "mid" },
+      2: { si: "සඳුදා", en: "Monday", st: "good" },
+      3: { si: "කුජදා", en: "Tuesday", st: "bad" },
+      4: { si: "බුධදා", en: "Wednesday", st: "good" },
+      5: { si: "ගුරුදා", en: "Thursday", st: "good" },
+      6: { si: "කිවිදා", en: "Friday", st: "good" },
+      7: { si: "ශනිදා", en: "Saturday", st: "bad" }
+    };
+
+    const anshMap = {
+      1: { si: "අර්ථ", en: "Artha", st: "good" },
+      2: { si: "අර්ථහීන", en: "Arthaheena", st: "bad" },
+      3: { si: "බල", en: "Bala", st: "good" },
+      4: { si: "දුර්බල", en: "Durbala", st: "bad" },
+      5: { si: "භූත", en: "Bhoota", st: "bad" },
+      6: { si: "ධාන්‍ය", en: "Dhanya", st: "good" },
+      7: { si: "තස්කර", en: "Taskara", st: "bad" },
+      8: { si: "නෘපති", en: "Nripati", st: "good" },
+      9: { si: "ප්‍රේත", en: "Preta", st: "bad" }
+    };
+
+    const vanshaMap = {
+      1: { si: "බ්‍රාහ්මණ", en: "Brahmin", st: "good" },
+      2: { si: "ක්ෂත්‍රිය", en: "Kshatriya", st: "good" },
+      3: { si: "වෛශ්‍ය", en: "Vaishya", st: "good" },
+      4: { si: "ශුද්‍ර", en: "Shudra", st: "bad" }
+    };
+
+    const devMap = {
+      1: { si: "බ්‍රහ්ම", en: "Brahma", st: "good" },
+      2: { si: "විෂ්ණු", en: "Vishnu", st: "good" },
+      3: { si: "ශිව", en: "Shiva", st: "bad" }
+    };
+
+    const i18n = {
+      si: {
+        dateLbl: "දිනය",
+        projLbl: "ව්‍යාපෘතිය",
+        dashTitle: "WEB Dashboard — Layout",
+        projField: "ව්‍යාපෘතිය",
+        modeField: "ක්‍රමය",
+        lenField: "දිග",
+        widField: "පළල",
+        areaField: "වර්ගඵලය (sq.ft)",
+        nakField: "ගෘහ හිමියාගේ උපන් නැකත",
+        calcBtn: "ගණනය කරන්න / Calculate",
+        tblTitle: "එකාදශ පොරොන්දම් ගැලපීම",
+        colPor: "පොරොන්දම",
+        colForm: "සූත්‍රය",
+        colRem: "ශේෂය",
+        colName: "නාමය / අගය",
+        colStat: "තත්ත්වය",
+        colNote: "සටහන"
+      },
+      en: {
+        dateLbl: "Date",
+        projLbl: "Project",
+        dashTitle: "WEB Dashboard — Layout",
+        projField: "Project",
+        modeField: "Mode",
+        lenField: "Length",
+        widField: "Width",
+        areaField: "Area (sq.ft)",
+        nakField: "Owner Birth Nakshatra",
+        calcBtn: "Calculate",
+        tblTitle: "Ekadasa Porondam Matching",
+        colPor: "Porondam",
+        colForm: "Formula",
+        colRem: "Rem.",
+        colName: "Name / Value",
+        colStat: "Status",
+        colNote: "Note"
+      }
+    };
+
+    let currentLang = "si";
+
+    // Populate Owner Birth Nakshatra dropdown
+    const ownerSelect = document.getElementById("ownerNak");
+    nakSi.forEach((n, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx + 1);
+      opt.textContent = `${idx + 1}. ${n} (${nakEn[idx]})`;
+      ownerSelect.appendChild(opt);
+    });
+
+    // Positive modulo helper (remainder 0 becomes divisor)
+    function modPos(n, d) {
+      const r = n % d;
+      return r === 0 ? d : r;
+    }
+
+    // Theme management (Dark default)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("plm_porondama_theme", theme);
+      const isDark = theme === "dark";
+      document.getElementById("themeText").textContent = isDark ? "Light" : "Dark";
+      document.getElementById("themeIcon").innerHTML = isDark
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function setLang(l) {
+      currentLang = l;
+      document.getElementById("langSi").classList.toggle("active", l === "si");
+      document.getElementById("langEn").classList.toggle("active", l === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[l][key]) el.textContent = i18n[l][key];
+      });
+      calculate();
+    }
+
+    function toggleMode() {
+      const mode = document.getElementById("modeSelect").value;
+      document.getElementById("lenBox").style.display = mode === "area" ? "none" : "block";
+      document.getElementById("widBox").style.display = mode === "area" ? "none" : "block";
+      document.getElementById("areaBox").style.display = mode === "area" ? "block" : "none";
+
+      const isFtIn = mode === "ftin";
+      document.getElementById("lenFtOnly").style.display = isFtIn ? "none" : "block";
+      document.getElementById("lenFtInWrap").style.display = isFtIn ? "grid" : "none";
+      document.getElementById("widFtOnly").style.display = isFtIn ? "none" : "block";
+      document.getElementById("widFtInWrap").style.display = isFtIn ? "grid" : "none";
+    }
+
+    function resetForm() {
+      document.getElementById("projectInput").value = "";
+      document.getElementById("lFt").value = "0";
+      document.getElementById("wFt").value = "0";
+      document.getElementById("lFtIn").value = "0";
+      document.getElementById("lIn").value = "0";
+      document.getElementById("wFtIn").value = "0";
+      document.getElementById("wIn").value = "0";
+      document.getElementById("areaSqft").value = "0";
+      document.getElementById("ownerNak").value = "skip";
+      calculate();
+    }
+
+    function statusBadge(st) {
+      const labels = {
+        good: currentLang === "si" ? "සුභ" : "Good",
+        mid: currentLang === "si" ? "මධ්‍යම" : "Medium",
+        bad: currentLang === "si" ? "අසුභ" : "Bad",
+        skip: "Skip"
+      };
+      return `<span class="badge badge-${st}">${labels[st]}</span>`;
+    }
+
+    // Build custom 8-point SVG Compass Rose with center house silhouette
+    function buildCompassSVG(activeDir) {
+      const colorN = activeDir === "N" ? "var(--compass-active)" : "var(--muted)";
+      const colorE = activeDir === "E" ? "var(--compass-active)" : "var(--muted)";
+      const colorS = activeDir === "S" ? "var(--compass-active)" : "var(--muted)";
+      const colorW = activeDir === "W" ? "var(--compass-active)" : "var(--muted)";
+      return `
+        <svg viewBox="0 0 120 120" width="128" height="128" aria-label="8-Point Vastu Compass Rose">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="var(--compass-line)" stroke-width="1.2" stroke-dasharray="3 2" />
+          <circle cx="60" cy="60" r="34" fill="none" stroke="var(--compass-line)" stroke-width="1" opacity="0.7" />
+          <!-- Crosshairs -->
+          <line x1="60" y1="12" x2="60" y2="108" stroke="var(--compass-line)" stroke-width="1.2" />
+          <line x1="12" y1="60" x2="108" y2="60" stroke="var(--compass-line)" stroke-width="1.2" />
+          <line x1="27" y1="27" x2="93" y2="93" stroke="var(--compass-line)" stroke-width="0.9" opacity="0.55" />
+          <line x1="93" y1="27" x2="27" y2="93" stroke="var(--compass-line)" stroke-width="0.9" opacity="0.55" />
+          <!-- Cardinal highlight wedge -->
+          ${activeDir === "N" ? `<polygon points="60,14 52,34 68,34" fill="var(--compass-active)" opacity="0.9" />` : ""}
+          ${activeDir === "E" ? `<polygon points="106,60 86,52 86,68" fill="var(--compass-active)" opacity="0.9" />` : ""}
+          ${activeDir === "S" ? `<polygon points="60,106 52,86 68,86" fill="var(--compass-active)" opacity="0.9" />` : ""}
+          ${activeDir === "W" ? `<polygon points="14,60 34,52 34,68" fill="var(--compass-active)" opacity="0.9" />` : ""}
+          <!-- Center House Silhouette -->
+          <g fill="var(--surface)" stroke="var(--primary)" stroke-width="1.8" stroke-linejoin="round">
+            <polygon points="60,44 45,56 75,56" />
+            <rect x="49" y="56" width="22" height="16" rx="1.5" />
+            <rect x="57" y="62" width="6" height="10" fill="var(--primary)" stroke="none" />
+          </g>
+          <!-- Labels -->
+          <text x="60" y="10" text-anchor="middle" font-size="9.5" font-weight="800" fill="${colorN}">N</text>
+          <text x="60" y="117" text-anchor="middle" font-size="9.5" font-weight="800" fill="${colorS}">S</text>
+          <text x="114" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="${colorE}">E</text>
+          <text x="6" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="${colorW}">W</text>
+          <text x="97" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--muted)">NE</text>
+          <text x="97" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--muted)">SE</text>
+          <text x="23" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--muted)">SW</text>
+          <text x="23" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--muted)">NW</text>
+        </svg>
+      `;
+    }
+
+    function calculate() {
+      try {
+        const proj = document.getElementById("projectInput").value.trim() || (currentLang === "si" ? "නිවාස සැලසුම" : "House Plan");
+        const mode = document.getElementById("modeSelect").value;
+        const ownerVal = document.getElementById("ownerNak").value;
+        const isSkipped = ownerVal === "skip";
+        const owner = isSkipped ? null : parseInt(ownerVal, 10);
+
+        let sqft = 0;
+        let dimTxt = "";
+
+        if (mode === "area") {
+          sqft = Math.max(0, parseFloat(document.getElementById("areaSqft").value || 0));
+          dimTxt = `${sqft.toFixed(1)} sq.ft`;
+        } else if (mode === "ftin") {
+          const lFt = Math.max(0, parseFloat(document.getElementById("lFtIn").value || 0));
+          const lIn = Math.max(0, parseFloat(document.getElementById("lIn").value || 0));
+          const wFt = Math.max(0, parseFloat(document.getElementById("wFtIn").value || 0));
+          const wIn = Math.max(0, parseFloat(document.getElementById("wIn").value || 0));
+          sqft = (lFt + lIn / 12) * (wFt + wIn / 12);
+          dimTxt = `${lFt}'${lIn}" × ${wFt}'${wIn}"`;
+        } else {
+          const lFt = Math.max(0, parseFloat(document.getElementById("lFt").value || 0));
+          const wFt = Math.max(0, parseFloat(document.getElementById("wFt").value || 0));
+          sqft = lFt * wFt;
+          dimTxt = `${lFt} × ${wFt} ft`;
+        }
+
+        // Grihapinda (Square Vadu Riyan): (sq.ft × 144) ÷ 961 rounded
+        const G = sqft > 0 ? Math.round((sqft * 144) / 961) : 0;
+
+        const aya = G ? modPos(G * 8, 12) : 0;
+        const vaya = G ? modPos(G * 9, 10) : 0;
+        const yoni = G ? modPos(G * 3, 8) : 1;
+        const nak = G ? modPos(G * 8, 27) : 1;
+        const dina = G ? modPos(G * 9, 7) : 1;
+        const ansh = G ? modPos(G * 4, 9) : 1;
+        const rashi = G ? modPos(G * 5, 12) : 1;
+        const tithi = G ? modPos(G * 9, 30) : 1;
+        const vansha = G ? modPos(G * 3, 4) : 1;
+        const dev = G ? modPos(G * 5, 3) : 1;
+        const ayu = G ? modPos(G * 27, 100) : 0;
+
+        let taraNum = null;
+        let taraIsGood = null;
+        if (!isSkipped && G) {
+          taraNum = modPos(modPos(nak - owner + 27, 27), 9);
+          taraIsGood = taraGoodSet.has(taraNum);
+        }
+
+        const nakStatus = !G
+          ? "skip"
+          : (isSkipped ? (nakGoodSet.has(nak) ? "good" : "bad") : (taraIsGood ? "good" : "bad"));
+
+        const nakNote = isSkipped
+          ? (currentLang === "si" ? "උපන් නැකත මඟ හැර සම්මත නීතිය" : "Owner skipped; standard rule")
+          : `${currentLang === "si" ? "තාරාව" : "Tara"}: ${currentLang === "si" ? taraSi[taraNum] : taraEn[taraNum]}`;
+
+        const yInfo = yoniMap[yoni];
+        const ayaGood = aya > vaya;
+
+        const rows = [
+          ["01", currentLang === "si" ? "අය" : "Aya", "(G×8)÷12", aya, `${currentLang === "si" ? "ශේෂය" : "Rem"} ${aya}`, aya > 6 ? "good" : aya < 6 ? "bad" : "mid", currentLang === "si" ? "6 ට වැඩි සුභ" : "> 6 Good"],
+          ["02", currentLang === "si" ? "වැය" : "Vaya", "(G×9)÷10", vaya, `${currentLang === "si" ? "ශේෂය" : "Rem"} ${vaya}`, vaya < 5 ? "good" : vaya > 5 ? "bad" : "mid", currentLang === "si" ? "5 ට අඩු සුභ" : "< 5 Good"],
+          ["03", currentLang === "si" ? "යෝනි" : "Yoni", "(G×3)÷8", yoni, currentLang === "si" ? yInfo.si : yInfo.en, yInfo.st, currentLang === "si" ? yInfo.noteSi : yInfo.noteEn],
+          ["04", currentLang === "si" ? "නැකැත්" : "Nakshatra", "(G×8)÷27", nak, currentLang === "si" ? nakSi[nak - 1] : nakEn[nak - 1], nakStatus, nakNote],
+          ["05", currentLang === "si" ? "දින" : "Dina", "(G×9)÷7", dina, currentLang === "si" ? dinaMap[dina].si : dinaMap[dina].en, dinaMap[dina].st, dinaMap[dina].st === "good" ? (currentLang === "si" ? "සුභ දිනය" : "Good Day") : (dinaMap[dina].st === "mid" ? (currentLang === "si" ? "මධ්‍යම" : "Neutral") : (currentLang === "si" ? "අසුභ දිනය" : "Unfavorable"))],
+          ["06", currentLang === "si" ? "අංශක" : "Anshaka", "(G×4)÷9", ansh, currentLang === "si" ? anshMap[ansh].si : anshMap[ansh].en, anshMap[ansh].st, anshMap[ansh].st === "good" ? (currentLang === "si" ? "සුභ අංශකය" : "Auspicious") : (currentLang === "si" ? "අසුභ අංශකය" : "Unfavorable")],
+          ["07", currentLang === "si" ? "රාශි" : "Rashi", "(G×5)÷12", rashi, currentLang === "si" ? rashiSi[rashi - 1] : rashiEn[rashi - 1], rashiGoodSet.has(rashi) ? "good" : "bad", currentLang === "si" ? "සුභ රාශි" : "Rashi Rule"],
+          ["08", currentLang === "si" ? "තිථි" : "Tithi", "(G×9)÷30", tithi, `${currentLang === "si" ? "තිථිය" : "Tithi"} ${tithi}`, tithiBadSet.has(tithi) ? "bad" : "good", tithiBadSet.has(tithi) ? (currentLang === "si" ? "රිතා / අමාවක" : "Rikta / Bad") : (currentLang === "si" ? "සුභ තිථිය" : "Auspicious")],
+          ["09", currentLang === "si" ? "වංශ" : "Vansha", "(G×3)÷4", vansha, currentLang === "si" ? vanshaMap[vansha].si : vanshaMap[vansha].en, vanshaMap[vansha].st, vanshaMap[vansha].st === "good" ? (currentLang === "si" ? "සුභ" : "Good") : (currentLang === "si" ? "අසුභ" : "Bad")],
+          ["10", currentLang === "si" ? "දේවතා" : "Devatha", "(G×5)÷3", dev, currentLang === "si" ? devMap[dev].si : devMap[dev].en, devMap[dev].st, devMap[dev].st === "good" ? (currentLang === "si" ? "සුභ" : "Good") : (currentLang === "si" ? "අසුභ" : "Bad")],
+          ["11", currentLang === "si" ? "ආයුෂ" : "Ayusha", "(G×27)÷100", ayu, `${currentLang === "si" ? "ශේෂය" : "Rem"} ${ayu}`, ayu > 50 ? "good" : ayu < 50 ? "bad" : "mid", currentLang === "si" ? "50 ට වැඩි සුභ" : "> 50 Good"]
+        ];
+
+        const goodCount = G ? rows.filter((r) => r[5] === "good").length : 0;
+        const pct = Math.round((goodCount / 11) * 100);
+        const radius = 20;
+        const circ = 2 * Math.PI * radius;
+        const offset = circ * (1 - pct / 100);
+        const ringColor = goodCount >= 7 ? "var(--ring-good)" : "var(--ring-active)";
+
+        // Update Meta
+        document.getElementById("metaDate").textContent = new Date().toLocaleDateString("en-US");
+        document.getElementById("metaProject").textContent = proj;
+        document.getElementById("footerProject").textContent = `${currentLang === "si" ? "ව්‍යාපෘතිය" : "Project"}: ${proj} • ${dimTxt}`;
+
+        // Render 5 KPI Cards with Exact Custom Inline SVG Icons
+        document.getElementById("kpiRow").innerHTML = `
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">${currentLang === "si" ? "වර්ගඵලය" : "Area"}</div>
+              <div class="kpi-value">${sqft.toFixed(1)} <span style="font-size:13px;font-weight:700;color:var(--muted);">sq.ft</span></div>
+              <div class="kpi-sub">${yInfo.st === "good" ? `<span class="badge badge-good">${currentLang === "si" ? "යෝග්‍යයි" : "Suitable"}</span>` : `<span class="badge badge-bad">${currentLang === "si" ? "සකස් කරන්න" : "Adjust"}</span>`}</div>
+            </div>
+            <div class="kpi-icon-wrap" style="color:var(--icon-area);">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity="0.1" />
+                <path d="M7 7h10v10H7z" stroke-dasharray="2 2" />
+                <path d="M7 3v2M12 3v2M17 3v2M3 7h2M3 12h2M3 17h2" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">${currentLang === "si" ? "ගෘහ පිණ්ඩය" : "Grihapinda"}</div>
+              <div class="kpi-value">${G}</div>
+              <div class="kpi-sub">${currentLang === "si" ? "වර්ග වඩු රියන්" : "Sq. Vadu Riyan"}</div>
+            </div>
+            <div class="kpi-icon-wrap" style="color:var(--icon-house);">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5" fill="currentColor" fill-opacity="0.12" />
+                <path d="M5 10v10h14V10" />
+                <rect x="9.5" y="14" width="5" height="6" />
+                <line x1="7" y1="12" x2="7.01" y2="12" />
+                <line x1="17" y1="12" x2="17.01" y2="12" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">${currentLang === "si" ? "සුභ පොරොන්දම්" : "Good Matches"}</div>
+              <div class="kpi-value">${goodCount} / 11</div>
+              <div class="kpi-sub"><span class="badge ${goodCount >= 7 ? "badge-good" : "badge-bad"}">${goodCount >= 7 ? (currentLang === "si" ? "ඉතා සුභ" : "Auspicious") : (currentLang === "si" ? "අඩු සුභ" : "Low Score")}</span></div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-label="Progress Ring">
+                <circle cx="24" cy="24" r="${radius}" fill="none" stroke="var(--ring-track)" stroke-width="4.5" />
+                <circle cx="24" cy="24" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="4.5"
+                        stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+                        transform="rotate(-90 24 24)" />
+                <text x="24" y="23" text-anchor="middle" font-size="11" font-weight="900" fill="var(--ink)">${goodCount}</text>
+                <text x="24" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">11</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">${currentLang === "si" ? "අය / වැය නීතිය" : "Aya / Vaya Rule"}</div>
+              <div class="kpi-value" style="font-size:14.5px;color:${ayaGood ? "var(--good-fg)" : "var(--bad-fg)"};">
+                ${ayaGood ? (currentLang === "si" ? "සුභ (අය > වැය)" : "Good (Aya > Vaya)") : (currentLang === "si" ? "අසුභ (අය ≤ වැය)" : "Bad (Aya ≤ Vaya)")}
+              </div>
+              <div class="kpi-sub">${currentLang === "si" ? "අය" : "Aya"} <strong>${aya}</strong> &nbsp;|&nbsp; ${currentLang === "si" ? "වැය" : "Vaya"} <strong>${vaya}</strong></div>
+            </div>
+            <div class="kpi-icon-wrap" style="color:var(--icon-scale);">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="6" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.12" />
+                <path d="M16 12.5h5.5" />
+                <circle cx="17.5" cy="12.5" r="0.8" fill="currentColor" />
+                <path d="M6 6V5a2 2 0 0 1 2-2h8" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">${currentLang === "si" ? "තාරා ගැලපීම" : "Tara Match"}</div>
+              <div class="kpi-value" style="font-size:15px;">
+                ${isSkipped ? (currentLang === "si" ? "මඟ හරින ලදී" : "Skipped") : (taraIsGood ? (currentLang === "si" ? "සුභ" : "Good") : (currentLang === "si" ? "අසුභ" : "Bad"))}
+              </div>
+              <div class="kpi-sub">${isSkipped ? "Skip" : (currentLang === "si" ? taraSi[taraNum] : taraEn[taraNum])}</div>
+            </div>
+            <div class="kpi-icon-wrap" style="color:var(--icon-star);">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.2 17.9 20.9 12 17.7 6.1 20.9 7.3 14.2 2.4 9.5 9.1 8.6 12 2.5" />
+              </svg>
+            </div>
+          </div>
+        `;
+
+        // Render Ekadasa Porondam Table
+        document.getElementById("tableBody").innerHTML = rows.map((r) => `
+          <tr>
+            <td><strong>${r[0]}</strong></td>
+            <td><strong>${r[1]}</strong></td>
+            <td class="formula-col" style="color:var(--muted);">${r[2]}</td>
+            <td><strong>${r[3]}</strong></td>
+            <td>${r[4]}</td>
+            <td>${statusBadge(r[5])}</td>
+            <td style="color:var(--muted);">${r[6]}</td>
+          </tr>
+        `).join("");
+
+        // Render Right Card 1: Nakshatra & Tara Analysis
+        document.getElementById("taraCard").innerHTML = `
+          <h2 class="card-title">${currentLang === "si" ? "ගෘහ හිමියාගේ නැකැත් / තාරා විග්‍රහය" : "Nakshatra & Tara Analysis"}</h2>
+          <div class="card-sub">(Nakshatra &amp; Tara Analysis)</div>
+          <div class="kv-list">
+            <div><strong>${currentLang === "si" ? "ව්‍යාපෘතිය" : "Project"}:</strong> ${proj}</div>
+            <div><strong>${currentLang === "si" ? "මිනුම" : "Dimension"}:</strong> ${dimTxt}</div>
+            <div><strong>${currentLang === "si" ? "උපන් නැකත" : "Birth Nakshatra"}:</strong> ${isSkipped ? (currentLang === "si" ? "මඟ හරින ලදී (Skip)" : "Skipped") : `${owner}. ${currentLang === "si" ? nakSi[owner - 1] : nakEn[owner - 1]}`}</div>
+            <div><strong>${currentLang === "si" ? "නිවාස නැකත" : "House Nakshatra"}:</strong> ${currentLang === "si" ? nakSi[nak - 1] : nakEn[nak - 1]}</div>
+            <div><strong>${currentLang === "si" ? "තාරා ගැලපීම" : "Tara Result"}:</strong> ${isSkipped ? statusBadge("skip") : `${currentLang === "si" ? taraSi[taraNum] : taraEn[taraNum]} ${statusBadge(taraIsGood ? "good" : "bad")}`}</div>
+          </div>
+        `;
+
+        // Render Right Card 2: Vastu Direction & Auspicious Guidance (Compass hidden on PDF print)
+        const advice = yInfo.st === "good"
+          ? (currentLang === "si"
+            ? `නිර්දේශිත මුහුණත: ${yInfo.noteSi}.`
+            : `Recommended orientation: ${yInfo.noteEn}.`)
+          : (currentLang === "si"
+            ? "අසුභ යෝනියක් බැවින් දිග/පළල සුළු වශයෙන් සකස් කර සුභ යෝනියකට ගෙන ඒම නිර්දේශිතයි."
+            : "Unfavorable yoni. Slightly adjust length or width to reach an auspicious yoni.");
+
+        document.getElementById("vastuCard").innerHTML = `
+          <h2 class="card-title">${currentLang === "si" ? "අෂ්ටයෝනි / දිශා නිර්දේශය" : "Vastu Direction & Auspicious Guidance"}</h2>
+          <div class="card-sub">(Vastu Direction &amp; Auspicious Guidance)</div>
+          <div class="vastu-layout">
+            <div class="compass-box">
+              ${buildCompassSVG(yInfo.dir)}
+            </div>
+            <div class="kv-list">
+              <div><strong>${currentLang === "si" ? "යෝනිය" : "Yoni"}:</strong> ${currentLang === "si" ? yInfo.si : yInfo.en} ${statusBadge(yInfo.st)}</div>
+              <div style="margin-top:6px;color:var(--muted);line-height:1.55;">${advice}</div>
+            </div>
+          </div>
+          <div class="note-box">
+            <strong>${currentLang === "si" ? "සටහන" : "Note"}:</strong>
+            ${currentLang === "si"
+              ? "PDF / Print වාර්තාව ලබා ගන්නා විට සූත්‍ර තීරුව සහ දිශා මාලිමාව (Compass) ස්වයංක්‍රීයව සැඟවී පිරිසිදු A3 වාර්තාවක් සැකසේ."
+              : "The formula column and 8-point compass diagram are automatically hidden when printing the A3 client PDF report."}
+          </div>
+        `;
+      } catch (err) {
+        console.error("Calculation error:", err);
+      }
+    }
+
+    // Initialize saved theme & run first calculation
+    applyTheme(localStorage.getItem("plm_porondama_theme") || "dark");
+    calculate();
+  </script>
+</body>
+</html>
